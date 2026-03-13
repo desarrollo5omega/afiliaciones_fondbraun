@@ -1,0 +1,246 @@
+@import url(../fuentes/fuentes.css);
+
+*{
+	font-family: 'open_sans';
+}
+body{
+	background: url(/skins/sistema/images/fondo.png) #EEEEEE fixed right center repeat-y;
+}
+
+#logoindex{
+	width: 100%;
+	position: relative;
+	margin-bottom: 30px;
+	border-bottom: 1px solid #8b95a5;
+	padding-bottom: 15px;
+}
+
+
+#cajaindex{
+	position: absolute;
+	left: 50%;
+	width: 600px;
+	margin-left: -300px;
+	padding: 30px;
+	background: #2c4272;
+	border-radius: 0.5em;
+	color: #FFFFFF;
+	font-weight: 300;
+	top:100px;
+}
+
+#cajaindex label{
+	font-weight: 300;
+	color: #FFFFFF;
+}
+
+#cajaindex .error-login{
+	background: #FF0000;
+	color: #FFFFFF;
+	padding: 5px;
+	text-align: center;
+	font-size: 11px;margin-bottom: 10px;
+	border-radius: 0.5em;
+}
+#cajaindex form{
+	border-left: 1px solid #8b95a5;
+	padding-left: 20px; 
+}
+#barra_panel{
+	position: absolute;
+	left: 0;
+	top: 0;
+	position: fixed;
+	width: 200px;
+	height: 100%;
+	background: #2c4272;
+	text-align: center;
+	padding: 10px;
+	color: #FFFFFF;
+	-webkit-box-shadow: 0 0 5px 0 rgba(0,0,0,0.6);
+	box-shadow: 0 0 5px 0 rgba(0,0,0,0.6);
+}
+
+#barra_panel #bienvenida{
+	margin-bottom: 20px;
+	margin-top: 20px;
+	font-weight: 300;
+	font-size: 16px;
+}
+
+#barra_panel nav ul{
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: block;
+}
+#barra_panel nav ul li{
+	display: block;
+}
+#barra_panel nav ul li a{
+	display: block;
+	padding: 5px;
+	background: rgba(255,255,255,0.5);
+	color: #2c4272;
+	margin-bottom: 2px;
+}
+#barra_panel nav ul li a:hover{
+	background: #FFFFFF;
+	text-decoration: none;
+}
+
+#contenido_panel{
+	margin: 40px;
+	margin-left: 240px;
+	padding: 20px;
+	background: rgba(255,255,255,0.8);
+	min-height: 250px;
+	-webkit-box-shadow: 0 0 5px 0 rgba(0,0,0,0.6);
+	box-shadow: 0 0 5px 0 rgba(0,0,0,0.6);
+	font-size: 15px;
+}
+
+#contenido_panel h1{
+	font-weight: 300;
+	color: #2c4272;
+	margin:0;
+	border-bottom: 1px solid #CCCCCC;
+	margin-bottom: 20px;
+}
+
+.descripcion{
+	font-weight: 300;
+	font-size: 16px;
+}
+
+.btn-perfil{
+	background: #2c4272;
+	color: #FFFFFF;
+	border: 1px solid #2c4272;
+}
+.btn-perfil:hover{
+	color: #2c4272;;
+	background: #FFFFFF;
+}
+
+#contenido_panel label{
+	font-weight: 300;
+	color: #2c4272;
+	font-size: 16px;
+}
+
+.caja-estado-basica{
+	border:1px solid #CCCCCC;
+	padding: 20px;
+	margin-bottom: 30px;
+}
+
+.caja-estado-basica strong{
+	display: inline-block;
+	min-width: 250px;
+	color: #2c4272;
+}
+
+.caja-estado-basica .fila-basica{
+	padding-bottom: 10px;
+	font-size: 13px;
+}
+
+.caja-estado{
+	border:1px solid #CCCCCC;
+	padding: 20px;
+	margin-bottom: 30px;
+}
+
+.caja-estado h2{
+	color: #2c4272;
+	font-size: 18px;
+	margin-top: 0;
+}
+.campo-perfil{
+	font-size: 13px;
+}
+.caja-simulador{
+    background: #EEEEEE;
+    border:1px #CCCCCC solid;
+    padding: 20px;
+    margin-top:20px;
+    margin-bottom: 20px;
+}
+.caja-simulador .btn-success{
+    background:#002f73;
+    border-color: #002f73;
+}
+
+#cajasimulacion{
+    background: #EEEEEE;
+    border:1px #CCCCCC solid;
+    padding: 20px;
+    margin-top:20px;
+    margin-bottom: 20px;
+    display: none;
+}
+.titulo-simulador{
+    background:#2c4272; 
+    color: #FFFFFF;
+    padding: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+.table{
+	font-size: 12px;
+}
+
+.caja-contenidos{
+	padding: 10px;
+	border-bottom: 1px solid #CCCCCC;
+	background: #EEEEEE;
+	margin-bottom: 1px;
+	font-size: 13px;
+}
+
+.caja-contenidos:nth-child(even)	{
+	background: #d6e4f9;
+}
+.caja-contenidos.total{
+	color: #000000;
+	text-align: center;
+}
+
+
+@media (max-width:900px) and (min-width:0px){
+	.tabla-simulador{
+		font-size: 11px;
+	}
+}
+
+@media (max-width:800px) and (min-width:0px){
+	.tabla-simulador{
+		font-size: 10px;
+	}
+	#contenido_panel{
+		margin:10px;
+	}
+	#barra_panel{
+		position: relative;
+		display: block;
+		width: auto;
+	}
+}
+
+@media (max-width:700px) and (min-width:0px){
+	#cajaindex{
+		position: relative;
+		display: block;
+		width: auto;
+		margin:10px;
+		left: 0;
+		top:0;
+	}
+	#cajaindex form{
+		border:0;
+		padding: 0;
+		margin-top: 15px;
+	}
+}

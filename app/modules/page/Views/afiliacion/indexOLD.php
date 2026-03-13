@@ -1,0 +1,967 @@
+<div class="container afiliaciones pb-5">
+    <div class="text-center color-verde mb-5">
+        <h3 class="font-weight-bold">Formato vinculación de asociados</h3>
+    </div>
+
+    <form action="/page/afiliacion/insert" method="post" enctype="multipart/form-data" onsubmit="" id="form">
+        <div class="col-md-12 mb-3 align-self-end">
+            <label for="tipo_solicitud">Tipo de solicitud</label>
+            <select class="form-control" onchange="valerrores();" id="af_tipo_solicitud" name="af_tipo_solicitud" required>
+                <option value="" selected>Seleccione...</option>
+                <option value="Afiliacion">Vinculación 1º Vez </option>
+                <!--<option value="Reingreso">Reingreso</option>-->
+                <option value="Actualizacion de datos">Actualización de datos</option>
+            </select>
+        </div>
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill">
+                <h4 class="m-0"> <strong>DATOS E INFORMACIÓN DEL SOLICITANTE</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="af_nombres">Nombres</label>
+                <input type="text" class="form-control solotexto" id="af_nombres" name="af_nombres" required>
+                <div class="help-block with-errors"></div>
+            </div>
+
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="af_apellidos">Apellidos</label>
+                <input type="text" class="form-control solotexto" id="af_apellidos" name="af_apellidos" required>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_tipo_documento">Tipo de identificación</label>
+                <select class="form-control" id="af_tipo_documento" name="af_tipo_documento" required>
+                    <option value="" selected>Seleccione</option>
+                    <option value="CC">CC</option>
+                    <option value="CE">CE</option>
+                </select>
+            </div>
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_num_documento">No. Documento</label>
+                <input type="number" pattern="[0-9]" class="form-control" id="af_num_documento" name="af_num_documento" onkeyup="valerrores(this);" required>
+                <small class="message-user"></small>
+                <small id="" class="errorusuario text-danger d-none pt-2" role="alert">Usted ya ha realizado una
+                    solicitud con este número de documento
+                </small>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_fecha_expedicion">Fecha de expedición</label>
+                <input input type="date" class="form-control" placeholder="yyyy-mm-dd" pattern="(?:19|20)[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-9])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:30))|(?:(?:0[13578]|1[02])-31))" id="af_fecha_expedicion" name="af_fecha_expedicion" required>
+            </div>
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_lugar_expedicion">Lugar de expedición</label>
+                <select class="form-control" id="af_lugar_expedicion" name="af_lugar_expedicion" required>
+                    <option value="" selected>Seleccione...</option>
+                    <?php foreach ($this->ciudades as $ciudad) : ?>
+                        <option value="<?php echo $ciudad->CityId; ?>" <?php if ($this->af_lugar_expedicion == $ciudad->CityId) {
+                                                                            echo 'selected';
+                                                                        } ?>>
+                            <?php echo  utf8_encode($ciudad->Municipio) . " (" . utf8_encode($ciudad->Departamento) . ")"; ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_departamento">Departamento de domicilio</label>
+                <select id="af_departamento" class="form-control" name="af_departamento" onchange='cambiar_datos2();'>
+                    <option value="" selected>Departamento</option>
+                    <?php foreach ($this->departamentos as $key => $value) { ?>
+                        <option value="<?php echo $value->StateId ?>" <?php if ($this->persona->departamento == $value->StateId) {
+                                                                            echo " selected ";
+                                                                        } ?>>
+                            <?php echo $value->Description ?></option>
+                    <?php } ?>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_lugar_domicilio">Lugar de domicilio</label>
+                <select class="form-control" id="af_lugar_domicilio" name="af_lugar_domicilio" required>
+                    <option value="" selected>Seleccione...</option>
+                    <?php foreach ($this->ciudades as $ciudad) : ?>
+                        <option value="<?php echo $ciudad->CityId; ?>" <?php if ($this->af_lugar_domicilio == $ciudad->CityId) {
+                                                                            echo 'selected';
+                                                                        } ?>>
+                            <?php echo  utf8_encode($ciudad->Municipio) . " (" . utf8_encode($ciudad->Departamento) . ")"; ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_direccion_domicilio">Dirección de domicilio</label>
+                <input type="text" class="form-control" id="af_direccion_domicilio" name="af_direccion_domicilio" required>
+            </div>
+
+
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_nivel_escolaridad">Nivel de estudios</label>
+                <select class="form-control" id="af_nivel_escolaridad" name="af_nivel_escolaridad">
+                    <option value="" selected>Seleccione...</option>
+                    <option value="Ninguno">Ninguno</option>
+                    <option value="Primaria">Primaria</option>
+                    <option value="Secundaria">secundaria</option>
+                    <option value="Bachillerato">Bachillerato</option>
+                    <option value="Técnico">Técnico</option>
+                    <option value="Tecnólogo">Tecnólogo</option>
+                    <option value="Pregrado">Pregrado</option>
+                    <option value="Posgrado">Posgrado</option>
+                    <option value="Especialización">Especialización</option>
+                    <option value="Maestría">Maestría</option>
+                    <option value="Doctorado">Doctorado</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_profesion">Profesión</label>
+                <input type="text" class="form-control" id="af_profesion" name="af_profesion" required>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_fecha_nacimiento">Fecha de nacimiento</label>
+                <input type="date" placeholder="yyyy-mm-dd" pattern="(?:19|20)[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-9])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:30))|(?:(?:0[13578]|1[02])-31))" class="form-control" id="af_fecha_nacimiento" name="af_fecha_nacimiento" max="<?php echo (date("Y") - 18) . date("-m-d"); ?>" required>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_dep_nacimiento">Departamento de nacimiento</label>
+                <select id="af_dep_nacimiento" class="form-control" name="af_dep_nacimiento" onchange='cambiar_datos();'>
+                    <option value="" selected>Departamento</option>
+                    <?php foreach ($this->departamentos as $key => $value) { ?>
+                        <option value="<?php echo $value->StateId ?>" <?php if ($this->persona->departamento == $value->StateId) {
+                                                                            echo " selected ";
+                                                                        } ?>>
+                            <?php echo $value->Description ?></option>
+                    <?php } ?>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_lugar_nacimiento">Lugar de nacimiento</label>
+                <select class="form-control" id="af_lugar_nacimiento" name="af_lugar_nacimiento" required>
+                    <option value="" selected>Seleccione...</option>
+                    <?php foreach ($this->ciudades as $ciudad) : ?>
+                        <option value="<?php echo $ciudad->CityId; ?>" <?php if ($this->af_lugar_nacimiento == $ciudad->CityId) {
+                                                                            echo 'selected';
+                                                                        } ?>>
+                            <?php echo  utf8_encode($ciudad->Municipio) . " (" . utf8_encode($ciudad->Departamento) . ")"; ?>
+                        </option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_celular">Celular</label>
+                <input type="number" class="form-control" id="af_celular" name="af_celular" pattern="[0-9]{10}" placeholder="Ingrese un número de 10 dígitos" required>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_telefono_fijo">Teléfono Fijo</label>
+                <input type="number" class="form-control" id="af_telefono_fijo" name="af_telefono_fijo" pattern="[0-9]{7}" placeholder="Ingrese un número de 7 dígitos" required>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_estrato">Estrato</label>
+                <select class="form-control" id="af_estrato" name="af_estrato">
+                    <option value="" selected>Seleccione...</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_cafebeza_familia">Es usted cabeza de Familia ?</label>
+                <select class="form-control" id="af_cafebeza_familia" name="af_cafebeza_familia" required>
+                    <option value="" selected>Seleccione...</option>
+                    <option value="Si">Si</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_barrio">Barrio</label>
+                <input type="text" class="form-control" id="af_barrio" name="af_barrio" required>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_nacionalidad">Nacionalidad</label>
+                <input type="text" class="form-control solotexto" id="af_nacionalidad" name="af_nacionalidad" required>
+            </div>
+
+
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_estado_civil">Estado civil</label>
+                <select class="form-control" id="af_estado_civil" name="af_estado_civil" required>
+                    <option value="" selected>Seleccione...</option>
+                    <option value="SOLTERO">Soltero(a)</option>
+                    <option value="CASADO">Casado(a)</option>
+                    <option value="DIVORCIADO">Separado(a)</option>
+                    <option value="VIUDO">Viudo(a)</option>
+                    <option value="UNION LIBRE">Unión libre</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="af_genero">Género</label>
+                <select class="form-control" id="af_genero" name="af_genero" required>
+                    <option value="" selected>Seleccione...</option>
+                    <option value="F">Femenino</option>
+                    <option value="M">Masculino</option>
+                </select>
+            </div>
+
+
+            <div class="col-md-6 mb-3 align-self-start">
+                <label for="af_correo_personal">Correo electrónico personal</label>
+                <input type="email" class="form-control validmail" id="correo" name="af_correo_personal">
+                <small id="errorcorreo" class=" text-danger pt-2" role="alert"></small>
+            </div>
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="correo2">Confirme su correo electrónico personal</label>
+                <input type="email" class="form-control validmail" id="correo2" name="correo2">
+                <small id="errorcorreo" class=" text-danger pt-2" role="alert"></small>
+            </div>
+            <div class="col-md-12 alert-email" style="display:none;"></div>
+        </div>
+
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill">
+                <h4 class="m-0"> <strong>VÍNCULO DEL ASOCIADO</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-8 mb-3 align-self-end">
+                <label for="af_nombre_empresa">Nombre de la empresa</label>
+                <input type="text" class="form-control" id="af_nombre_empresa" name="af_nombre_empresa" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_fecha_ingreso">Fecha de ingreso a la entidad</label>
+                <input type="date" placeholder="yyyy-mm-dd" pattern="(?:19|20)[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-9])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:30))|(?:(?:0[13578]|1[02])-31))" class="form-control" id="af_fecha_ingreso" name="af_fecha_ingreso" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_direccion_empresa">Dirección de trabajo</label>
+                <input type="text" class="form-control" id="af_direccion_empresa" name="af_direccion_empresa" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_correo_empresa">Correo electrónico</label>
+                <input type="email" class="form-control" id="af_correo_empresa" name="af_correo_empresa" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end ">
+                <label for="af_telefono_empresa">Teléfono de la empresa</label>
+                <input type="text" class="form-control" id="af_telefono_empresa" name="af_telefono_empresa">
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_cargo">Cargo</label>
+                <input type="text" class="form-control" id="af_cargo" name="af_cargo" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_tipo_contrato">Tipo de contrato</label>
+                <select class="form-control" id="af_tipo_contrato" name="af_tipo_contrato" required>
+                    <option value="" selected>Seleccione</option>
+                    <option value="Indefinido">Indefinido</option>
+                    <option value="Término fijo">Término fijo</option>
+                    <option value="Prestación de servicios">Prestación de servicios</option>
+                    <option value="Obra o labor">Obra o labor</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>INFORMACIÓN FAMILIAR</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="nombres_familia">Nombres</label>
+                <input type="text " class="form-control solotexto" id="nombres_familia" name="familia[nombres_familia][]">
+            </div>
+
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="apellidos_familia">Apellidos</label>
+                <input type="text " class="form-control solotexto" id="apellidos_familia" name="familia[apellidos_familia][]">
+            </div>
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="fecha_nacimiento_familia">Fecha de nacimiento</label>
+                <input type="date" placeholder="yyyy-mm-dd" pattern="(?:19|20)[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-9])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:30))|(?:(?:0[13578]|1[02])-31))" class="form-control" id="fecha_nacimiento_familia" name="familia[fecha_nacimiento_familia][]">
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="documento_familia">Documento</label>
+                <input type="number" pattern="[0-9]" class="form-control" id="documento_familia" name="familia[documento_familia][]">
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="tipo_identificacion_familia">Tipo de identificación</label>
+                <select class="form-control" id="tipo_identificacion_familia" name="familia[tipo_identificacion_familia][]">
+                    <option value="" selected>Seleccione</option>
+                    <option value="RC">RC</option>
+                    <option value="TI">TI</option>
+                    <option value="CC">CC</option>
+                    <option value="CE">CE</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end">
+                <label for="parentesco_familia">Parentesco</label>
+                <input type="text " class="form-control solotexto" id="parentesco_familia" name="familia[parentesco_familia][]">
+            </div>
+
+            <div id="campos" class="row col-12"></div>
+            <div class="col-md-6 mb-3 align-self-end text-center">
+                <span><a href="#campos" onclick="AgregarCampos()" class="texto-azul2">Incluir más personas clic
+                        aquí</a></span><br>
+            </div>
+            <div class="col-md-6 mb-3 align-self-end text-center">
+                <span><a href="#campos" onclick="EliminarCamposF()" class="texto-azul2">Eliminar campos</a></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>INFORMACIÓN SARLAFT</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-12 mb-3 align-self-end">
+                <div class="alert alert-info" role="alert" style="background-color: #469C2E !important;color: white;opacity: .9;">
+                    PEP´S "Personaje expuesto públicamente"
+                </div>
+            </div>
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="af_pep_expuesta">¿Es usted Persona Expuesta Públicamente(PEP)?</label>
+                <select class="form-control" id="af_pep_expuesta" name="af_pep_expuesta" required>
+                    <option value="">Seleccione..</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="af_pep_recursos">Administra recursos públicos?</label>
+                <select class="form-control" id="af_pep_recursos" name="af_pep_recursos" required>
+                    <option value="">Seleccione..</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="af_pep_familiares">¿Tiene familiares expuestos publicamente(PEP)?</label>
+                <select class="form-control" id="af_pep_familiares" name="af_pep_familiares">
+                    <option value="">Seleccione..</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                </select>
+            </div>
+
+            <div class="col-md-12 mb-3 align-self-end">
+                <label for="af_pep_descripcion">Si contesto afirmativamente a alguna de las preguntas anteriores, por favor especifique</label>
+                <input type="text" class="form-control" id="af_pep_descripcion" name="af_pep_descripcion">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>INFORMACIÓN FINANCIERA</strong> </h4>
+            </div>
+        </div>
+
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_banco_nomina">Nombre banco nómina</label>
+                <select name="af_banco_nomina" id="af_banco_nomina" class="form-control">
+                    <option value="" <?php if ($this->entidad_bancaria == "") {
+                                            echo 'selected';
+                                        } ?>></option>
+                    <?php foreach ($this->bancos as $key => $value) : ?>
+                        <option value="<?php echo $value->nombre; ?>" <?php if ($this->entidad_bancaria == $value->nombre) {
+                                                                            echo 'selected';
+                                                                        } ?>>
+                            <?php echo $value->nombre; ?></option>
+                    <?php endforeach ?>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_tipo_nomina">Tipo de cuenta</label>
+                <select class="form-control" id="af_tipo_nomina" name="af_tipo_nomina">
+                    <option value="" selected>Seleccione..</option>
+                    <option value="AHORROS">AHORROS</option>
+                    <option value="CORRIENTE">CORRIENTE</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_num_nomina">Número de cuenta</label>
+                <input type="text" class="form-control" id="af_num_nomina" name="af_num_nomina" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_salario_basico">Salario básico</label>
+                <input type="text" class="form-control" id="af_salario_basico" name="af_salario_basico" onkeyup="puntitos(this);" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_adicional_basico">Adicional al básico</label>
+                <input type="text" class="form-control" id="af_adicional_basico" name="af_adicional_basico" onkeyup="puntitos(this);" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_salario_promedio">Salario promedio</label>
+                <input type="text" class="form-control" id="af_salario_promedio" name="af_salario_promedio" onkeyup="puntitos(this);" required>
+            </div>
+
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_otros_ingresos">Otros ingresos</label>
+                <input type="text" class="form-control" id="af_otros_ingresos" name="af_otros_ingresos" required>
+            </div>
+
+            <div class="col-md-12 mb-3 align-self-end">
+                <label for="af_otro_descripcion">Detalle de los ingresos</label>
+                <input type="text" class="form-control" id="af_otro_descripcion" name="af_otro_descripcion" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_activos">Total activos</label>
+                <input type="text" class="form-control" id="af_activos" name="af_activos" onkeyup="puntitos(this);" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_pasivos">Total pasivos</label>
+                <input type="text" class="form-control" id="af_pasivos" name="af_pasivos" onkeyup="puntitos(this);" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_patrimonio">Total patrimonio</label>
+                <input type="text" class="form-control" id="af_patrimonio" name="af_patrimonio" onkeyup="puntitos(this);" required>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <label for="af_moneda_extranjera">¿Realiza operación en moneda extranjera?</label>
+                <select class="form-control" id="af_moneda_extranjera" onchange="pepsmoneda();" name="af_moneda_extranjera" required>
+                    <option value="" selected>Seleccione...</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                </select>
+            </div>
+
+            <div class="col-md-8 mb-3 align-self-end pepsmonedahide">
+                <label for="af_me_cuales">¿Cuales?</label>
+                <input type="text" class="form-control" id="af_me_cuales" name="af_me_cuales">
+            </div>
+
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="af_cuenta_extranjera">¿Posee cuentas en moneda extranjera?</label>
+                <select class="form-control" id="af_cuenta_extranjera" onchange="pepsocultar();" name="af_cuenta_extranjera" required>
+                    <option value="">Seleccione..</option>
+                    <option value="SI">SI</option>
+                    <option value="NO">NO</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end pepshide">
+                <label for="af_ext_banco">Banco</label>
+                <input type="text" class="form-control" id="af_ext_banco" name="af_ext_banco">
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end pepshide">
+                <label for="af_ext_numcuenta">Nº de cuenta</label>
+                <input type="text" class="form-control" id="af_ext_numcuenta" name="af_ext_numcuenta">
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end pepshide">
+                <label for="af_ext_moneda">Moneda</label>
+                <input type="text" class="form-control" id="af_ext_moneda" name="af_ext_moneda">
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end pepshide">
+                <label for="af_ext_ciudad">Ciudad</label>
+                <input type="text" class="form-control" id="af_ext_ciudad" name="af_ext_ciudad">
+            </div>
+
+            <div class="col-md-3 mb-3 align-self-end pepshide">
+                <label for="af_ext_pais">País</label>
+                <input type="text" class="form-control" id="af_ext_pais" name="af_ext_pais">
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>AUTORIZACIÓN DE DESCUENTOS</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+
+
+            <div class="col-md-12 mb-3 align-self-end row no-gutters align-items-center mt-2">
+                <span class="texto-azul2">Por la presente solicito se me admita como asociado Fondebraun y declaro que me someto
+                    a sus estatutos y autorizo expresamente al pagador de que para mi salario me descuenten como donación o como gastos de
+                    papelería y manejo, por una vez, la suma de 34.000 y mensualmente como aportes la suma de </span>
+                <div class="col-md-12 d-flex justify-content-center mt-3 mb-3">
+                    <input type="number" class="form-control  mx-2 col-md-2" id="af_desc_mensual" name="af_desc_mensual" value="0" min="0">
+                    <span class="texto-azul2">a partir del</span> <input type="date" class="form-control  mx-2 col-md-2" name="af_desc_fecha" id="af_desc_fecha">
+                </div>
+                <span>cuota que será descontada permanentemente y reajustada automáticamente en la misma proporción de cada incremento de mi salario.</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>AUTORIZACIÓN</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-12 mb-3 text-justify">
+                <span class="texto-azul2 ">Desde ahora autorizo irrevocablemente a mi empleador para descontar de mi
+                    salario y demás emolumentos a mi favor y pagar a favor de FONDEBRAUN las sumas que mensualmente se
+                    causen como consecuencia de obligaciones económicas adquiridas, dentro de los límites legales
+                    autorizados. De la misma forma autorizo para que con fines de control de mi capacidad de pago y
+                    tratamiento de datos personales, mi empleador o entidad pagadora y FONDEBRAUN se compartan entre sí la
+                    información relativa a mi salario, honorarios, devengos, créditos, descuentos y datos personales. La
+                    presente autorización se extiende en el evento que llegare a cambiar de empleador o entidad pagadora
+                    en los términos del artículo 7° de la Ley 1527 de 2012, permitiendo a FONDEBRAUN exigir al nuevo
+                    empleador o entidad pagadora el descuento de los dineros que se causen a mi favor, pudiendo
+                    descontarse hasta el 50% de mi salario, pensión u honorarios, en los términos que dan cuenta el
+                    artículo 55° del Decreto 1481de1989, con el fin de pagar los saldos insolutos a mi cargo.
+                    También autorizo para que descuente de mi salario en forma mensual o quincenal de manera
+                    proporcional según mi contrato de trabajo, los valores correspondientes a los siguientes conceptos a
+                    favor de FONDEBRAUN:
+                    1) Aportes, el cual no podrá exceder el10% del salario básico según el artículo16 del Título
+                    Capítulo IV del Decreto1481de1989. 2 Fondo de solidaridad, si lo hubiere
+                    3) Ahorros voluntarios si los hubiere 4) Y demás obligaciones que adquiera a través de FONDEBRAUN,
+                    Igualmente, Autorizo a FONDEBRAUN: (I) Consultar, reportar y procesar mi comportamiento crediticio,
+                    financiero o comercial ante las Centrales de Información Financiera legalmente constituidas, ya sean
+                    nacionales o extranjeras, así como ante cualquier entidad que administre o maneje bases de datos. En
+                    general, la presente autorización comprende la facultad para realizar cualquier tratamiento lícito
+                    de mis datos personales, comerciales y financieros. (II) En el evento de la terminación de mi
+                    contrato de trabajo, se retenga de la liquidación definitiva de la relación laboral, las sumas
+                    correspondientes al saldo insoluto de la obligación a mi cargo, en los términos que dan cuenta el
+                    artículo 56° del Decreto1481 de 1989. (III) Compensar contra mis aportes el saldo insoluto de la
+                    obligación en el evento de retiro de FONDEBRAUN por cualquier causa.</span>
+            </div>
+            <div class="form-check checkbox col-md-12  mb-3 d-flex justify-content-center mt-2">
+                <label>Autorizo&nbsp;</label>
+                <label class="container-radio">
+                    <input type="checkbox" class="" name="autorizaciones" value="0" id="autorizaciones" required>
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>TRATAMIENTO DE DATOS PERSONALES </strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-12 mb-3 text-justify">
+                <span class="texto-azul2 ">Declaro que he sido informado:<br>
+                    1. Que EL FONDO DE EMPLEADOS DE B. BRAUN MEDICAL, cuya sigla es “FONDEBRAUN”,
+                    identificado con el NIT 800.104.873-2, domiciliado en la Carrera 9 No. 43 - 12 oficina 101 de la ciudad de
+                    Bogotá D.C., Colombia, actuará como el responsable del Tratamiento de mis datos personales y ha puesto
+                    a mi disposición la línea de atención al asociado 3384898, la oficina ubicada en la Carrera 9 No. 43 -
+                    12 oficina 101 de la ciudad de Bogotá D.C., disponibles de lunes a viernes de 11:00 a.m. a 5:00 p.m., y la
+                    página web www.fondebraun.com., para la atención de requerimientos relacionados con el tratamiento de
+                    mis datos personales y el ejercicio de los derechos mencionados en esta autorización.<br>
+                    2. Mis datos serán tratados para fines asociativos, estatutarios, contractuales, comerciales, de atención al
+                    asociado y marketing.<br>
+                    3. Mis derechos como titular del dato son los previstos en la Constitución y la ley, especialmente el derecho
+                    a conocer, actualizar, rectificar y suprimir mi información personal; así como el derecho a revocar el
+                    consentimiento otorgado para el tratamiento de datos personales. Estos los puedo ejercer a través de los
+                    canales dispuestos por FONDEBRAUN y observando la Política de Tratamiento de Información de
+                    FONDEBRAUN disponible en www.fondebraun.com.<br>
+                    4. Es voluntario responder preguntas que eventualmente me sean hechas sobre datos sensibles o datos
+                    de menores de edad, y que éstos últimos serán tratados respetando sus derechos fundamentales e
+                    intereses superiores. Son datos sensibles, aquellos que afectan la intimidad del Titular o cuyo uso indebido
+                    puede generar discriminación, por ejemplo la orientación política, las convicciones religiosas o filosóficas,
+                    de derechos humanos así como los datos relativos a la salud, a la vida sexual y los datos biométricos.
+                    Teniendo en cuenta lo anterior, autorizo de manera voluntaria, previa, explícita, informada e inequívoca a
+                    FONDEBRAUN, para tratar mis datos personales, con la finalidad principal de desarrollar el objeto social
+                    y el vínculo de asociación, contratación, ejecución y comercialización de los bienes y servicios del
+                    Responsable del Tratamiento, así como el contacto a través de medios telefónicos, electrónicos (SMS,
+                    chat, correo electrónico y demás medios considerados electrónicos) físicos y/o personales.<br>
+                    FONDEBRAUN podrá usar mi información para los siguientes fines:<br>
+                    1. El desarrollo del objeto social de FONDEBRAUN, de la relación asociativa, comercial, laboral o vínculo
+                    existente con el titular.<br>
+                    2. El desarrollo de todas aquellas actividades establecidas en el Estatuto de FONDEBRAUN, en especial
+                    las de ahorro, crédito, servicios complementarios, sociales, culturales o ambientales.
+                    3. Conocer mis datos que reposen en operadores de bancos de datos de información financiera de que
+                    trata la Ley 1266 de 2008 o las normas que la modifiquen o sustituyan y proporcionarles mi información a
+                    los mismos.<br>
+                    4. Efectuar las gestiones pertinentes para el desarrollo de la etapa precontractual, contractual y pos
+                    contractual con FONDEBRAUN, respecto de cualquiera de los productos o servicios ofrecidos por ella que
+                    haya o no adquirido, así como dar cumplimiento a la ley y las órdenes de autoridades judiciales o
+                    administrativas.<br>
+                    5. Realizar invitaciones a eventos, informar sobre mejoras de productos y servicios o cambios en los
+                    mismos, informar u ofertar nuevos productos y servicios, y todas aquellas actividades asociadas a la
+                    relación asociativa, comercial o vínculo existente con FONDEBRAUN, o aquel que llegare a tener.<br>
+                    6. La realización de análisis de riesgo.<br>
+                    7. La realización de actividades de cobranza.<br>
+                    8. Dar cumplimiento a obligaciones contraídas con nuestros asociados, contratistas, proveedores y
+                    empleados.<br>
+                    9. Evaluar la calidad de los productos y servicios.<br>
+                    10. Realizar estudios internos sobre las necesidades de los asociados y sus hábitos de consumo de los
+                    productos y servicios.<br>
+                    11. Lograr una eficiente comunicación relacionada con nuestros productos y servicios y las demás
+                    actividades relacionadas con las funciones propias del objeto social como Fondo de Empleados, con las
+                    empresas que generan el vínculo común de asociación para facilitarle el acceso a la información de
+                    nuestros asociados.<br>
+                    12. Atender adecuadamente sus peticiones, solicitudes y reclamos. 13. La generación de extractos.<br>
+                    14. La administración de los productos o servicios prestados directamente o comercializados a través de
+                    FONDEBRAUN.<br>
+                    15. Suministrar información de contacto y documentos pertinentes a la fuerza comercial y/o red de
+                    distribución, tele mercadeo, a cualquier tercero con el cual FONDEBRAUN posea un vínculo contractual
+                    de cualquier índole;<br>
+                    16. Acceder y consultar mis datos personales que reposen o estén contenidos en bases de datos o archivos
+                    de cualquier Entidad Privada o Pública como entre otros, los Ministerios, los Departamentos
+                    Administrativos, las Superintendencias, la DIAN, la Fiscalía, los Juzgados, tribunales y altas Cortes.
+                    17. Consultar a cualquier médico, hospital, compañía de seguros, compañía de medicina prepagada o
+                    entidad promotoras de salud (EPS) para que en cualquier momento, ya sea en vida mía o ya habiendo
+                    sucedido mi muerte, para que pueda acceder a la información sobre mi estado de salud; en consecuencia
+                    autorizo a dichas entidades para que entreguen a FONDEBRAUN copia de toda la información que sea
+                    requerida.<br>
+                    18. Crear bases de datos para los fines descritos en la presente autorización. Otorgo mi consentimiento a
+                    FONDEBRAUN para tratar mi información personal, de acuerdo con la política de tratamiento de datos
+                    personales, y por tanto me comprometo a leer el aviso de privacidad y la política mencionada disponible
+                    en: www.fondebraun.com. Autorizo a FONDEBRAUN a modificar o actualizar su contenido, a fin de atender
+                    reformas legislativas, políticas internas o nuevos requerimientos para la prestación u ofrecimiento de
+                    servicios o productos, dando aviso previo por medio de la página web del Fondo de empleados y/o del
+                    correo electrónico. La información del formato del cual forma parte la presente autorización la he
+                    suministrado de forma voluntaria y es verídica, así mismo reconozco que los datos suministrados en la
+                    solicitud son ciertos y que no ha sido omitida o alterada ninguna información, quedando informado que la
+                    falsedad u omisión de algún dato supondrá la imposibilidad de prestar correctamente los servicios
+                    solicitados.<br>
+                    Esta autorización permanecerá vigente, hasta tanto sea revocada y podrá ser revocada en los eventos
+                    previstos en la ley, y siempre y cuando no exista ningún tipo de relación con FONDEBRAUN.
+                </span>
+            </div>
+            <div class="form-check checkbox col-md-12  mb-3 d-flex justify-content-center mt-2">
+                <label>Autorizo&nbsp;</label>
+                <label class="container-radio">
+                    <input type="checkbox" class="" name="autorizaciones" value="0" id="autorizaciones" required>
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>DECLARACIÓN DE BIENES Y FONDOS</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-md-12 mb-3 text-justify">
+                <span class="texto-azul2">En nombre propio de manera voluntaria y dando
+                    certeza que todo lo aquí consignado es cierto, realizo la siguiente declaración de
+                    proveniencia de los recursos, con el propósito que se pueda dar cumplimiento a lo
+                    señalado al respecto en la circular externa 006 de 2014 expedida por la
+                    Superintendencia de Economía Solidaria relacionada con el control sobre el riesgo
+                    de Lavado de Activos y financiación del terrorismo, y demás normas legales
+                    concordante para apertura y manejo de cuentas de ahorros, certificados de depósito a
+                    término y certificados de ahorros a termino <br>
+                    1. Los recursos que entrego en depósito provienen de las siguientes fuentes:</span><br>
+                <input type="text" name="af_auto_bienes" class="form-control d-inline" style="width:100%">
+                <span>2. Declaro que mi patrimonio personal y familiar, muebles, inmuebles,
+                    establecimiento de comercio y los recursos que entrego a FONDEBRAUN como
+                    ahorros no provienen de ninguna actividad ilícita de las contempladas en e
+                    Código Penal Colombiano o en cualquier norma que lo modifique o adicione.<br>
+                    3. No admitiré que terceros efectúen depósitos a mis cuentas con fondos
+                    provenientes de las actividades ilícitas contempladas en el Código Pena
+                    Colombiano o en cualquier norma que lo modifique o adicione, ni efectuare
+                    transacciones destinada a tales actividades o a favor de personas relacionadas
+                    con la misma<br>
+                    4. Autorizo a saldar la cuentas y depósitos que mantenga en esta institución, en e
+                    caso de infracción de cualquiera de los numerales contenidos en este
+                    documento, eximiendo a la entidad de toda responsabilidad que se derive pol
+                    información errónea, falsa o inexacta que yo hubiere proporcionado en este
+                    documento o de la violación del mismo
+                </span>
+            </div>
+            <div class="form-check checkbox col-md-12  mb-3 d-flex justify-content-center mt-2">
+                <label>Autorizo&nbsp;</label>
+                <label class="container-radio">
+                    <input type="checkbox" class="" name="declaracion" value="0" id="declaracion" required>
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+            <div class="col-12">
+                <p class="color-verde">Como constancia de haber leído y aceptado lo anterior, declaro que la información
+                    que he suministrado es exacta en todas sus partes y me obligo a confirmar los datos suministrados y
+                    actualizarlo anualmente</p>
+            </div>
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="autorizacion_nombres">Nombre completo</label>
+                <input type="text" class="form-control solotexto" id="autorizacion_nombres" name="autorizacion_nombres" required>
+            </div>
+            <div class="col-md-6 mb-3 align-self-end">
+                <label for="autorizacion_cedula">CC</label>
+                <input type="text" class="form-control" id="autorizacion_cedula" name="autorizacion_cedula" required>
+            </div>
+
+            <div class="form-check checkbox col-md-12  mb-3 d-flex justify-content-center mt-2">
+                <label>Autorizo&nbsp;</label>
+                <label class="container-radio">
+                    <input type="checkbox" class="" name="declaracion" value="0" id="declaracion" required>
+                    <span class="checkmark"></span>
+                </label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="fondo-azul-claro p-3 text-center w-100 rounded-pill mt-5">
+                <h4 class="m-0"> <strong>DOCUMENTOS ADJUNTOS</strong> </h4>
+            </div>
+        </div>
+        <div class="row my-4 py-4 px-2 caja-form">
+
+            <div class="col-md-1 mb-3 align-self-start">
+                <span class="color-verde">Requisítos:</span>
+            </div>
+            <div class="col-md-11 pl-4 mb-3 align-self-end">
+                <div class="col-12">
+                    <p class="color-verde">Fotocopia de cédula legible, certificación bancaria, certificación laboral.
+                    </p>
+                </div>
+                <div class="row col-12 mb-3">
+                    <div class="col-md-3 align-self-center">
+                        <label for="af_archivo_cedula" class="color-verde">Cédula</label>
+                    </div>
+                    <div class="col-md-9" id="">
+                        <input type="file" name="af_archivo_cedula" id="af_archivo_cedula" class="form-control  file-document" data-buttonName="btn-primary" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint, text/plain, application/pdf" required required>
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div>
+                <div class="row col-12 mb-3">
+                    <div class="col-md-3 align-self-center">
+                        <label for="af_archivo_bancaria" class="color-verde">Certificación Bancaria</label>
+                    </div>
+                    <div class="col-md-9" id="">
+                        <input type="file" name="af_archivo_bancaria" id="af_archivo_bancaria" class="form-control  file-document" data-buttonName="btn-primary" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint, text/plain, application/pdf,image/png, image/jpeg" required>
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div>
+                <div class="row col-12 mb-3">
+                    <div class="col-md-3 align-self-center">
+                        <label for="af_archivo_laboral" class="color-verde">Certificación Laboral</label>
+                    </div>
+                    <div class="col-md-9" id="">
+                        <input type="file" name="af_archivo_laboral" id="af_archivo_laboral" class="form-control  file-document" data-buttonName="btn-primary" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint, text/plain, application/pdf,image/png, image/jpeg" required>
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div>
+                <!--                 <div class="row col-12 mb-3">
+                    <div class="col-md-3 align-self-center">
+                        <label for="af_archivo_menores" class="color-verde">Registro(s) Civil(es) de hijos menores de 18 años</label>
+                    </div>
+                    <div class="col-md-9" id="">
+                        <input type="file" name="af_archivo_menores" id="af_archivo_menores" class="form-control  file-document" data-buttonName="btn-primary" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint, text/plain, application/pdf,image/png, image/jpeg">
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div> -->
+            </div>
+
+        </div>
+        <div id="" class="errorusuario alert alert-danger d-none py-2 mt-3 text-left" role="alert">Usted ya ha
+            realizado una solicitud con este número de documento
+        </div>
+        <div class="col-12 d-none" id="error-correo-gmail">
+            <div class="alert alert-danger" role="alert">
+
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <button type="submit" value="submit" id="boton-firma" class="btn btn-vinculaciones">SOLICITAR FIRMA</a>
+
+        </div>
+
+    </form>
+</div>
+<style>
+    .modal-confirm .modal-header {
+        background: #ffff;
+        border-bottom: none;
+        position: relative;
+        text-align: center;
+        border-radius: 5px 5px 0 0;
+        padding: 35px;
+    }
+</style>
+
+<div id="envio" class="modal fade">
+    <div class="modal-dialog modal-confirm">
+        <div class="modal-content">
+            <div class="modal-header justify-content-center">
+                <img src="/skins/page/images/logo.png" class="logo">
+            </div>
+            <div class="modal-body text-center">
+                <br>
+                <?php if ($_GET['envio'] == 1) { ?>
+                    Hola <b><?php echo $_GET['nombres']; ?></b>, Gracias por diligenciar el formulario en instantes llegará un email a tu correo electrónico: <span style="font-weight: bold;"><?php echo $_GET['correo']; ?></span style="font-weight: bold;"> para
+                    firmar el documento.
+                <?php } else { ?>
+                    <span>Ha ocurrido un error al enviar el correo intentelo de nuevo</span>
+                <?php } ?>
+                <br><br><br>
+
+            </div>
+            <div class="modal-footer">
+                <div style="text-align: right;float: right;font-size: 12px;">
+                    <label>FONDO DE EMPLEADOS BRAUN MEDICAL</label><br>
+                    <label>CARRERA 9 Nº 43 - 12</label><br>
+                    <label>TELEFAX: 338 4898 CELULAR: 300-268 3180</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="firma" tabindex="-1" role="dialog" aria-labelledby="firmaLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-body text-center">
+                <?php if ($_GET['firma'] == 1) { ?>
+                    El formulario ha sido firmado y diligenciado correctamente.
+                <?php } else { ?>
+                    <span>Ha ocurrido un error al firmar el formato intentelo de nuevo</span>
+                <?php } ?>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="modal fade " id="ventana" tabindex="-1" role="dialog" aria-labelledby="ventanaLabel" data-backdrop="static" data-keyboard="false" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content afiliaciones" style="font-size: 17px !important;">
+            <div class="modal-header">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <img src="/skins/page/images/logo.png" class="logo">
+                    </div>
+                    <div class="col-lg-9" style="text-align: center;">
+                        <label class="modal-title text-center" id="ventanaLabel" align="center">Importante</label>
+                    </div>
+                </div>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Favor preparar y escanear los documentos requeridos en la solicitud de afiliación en formato PDF, para ser adjuntos al final de esta solicitud.</p>
+                <ul>
+                    Anexar:
+                    <li> Fotocopia del documento de Identificación.</li>
+                    <li> Certificación bancaria vigente</li>
+                    <li> Certificación laboral vigente</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="flotantes2">
+
+    <a href="https://api.whatsapp.com/send?phone=573188616438" target="_blank" data-toggle="tooltip" data-placement="left" title="Whatsapp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+
+</div>
+<script type="text/javascript">
+    <?php
+    if ($_GET['firma'] == "" && $_GET['envio'] == "") {
+    ?>
+        $('#ventana').modal('show');
+    <?php
+    } ?>
+    <?php
+    if ($_GET['envio'] != "") {
+    ?>
+        $('#envio').modal('show');
+    <?php
+    } ?>
+    <?php
+    if ($_GET['firma'] != "") {
+    ?>
+        $('#firma').modal('show');
+    <?php
+    } ?>
+</script>
+
+<script>
+    function AgregarCampos() {
+        var campo = '<div class="col-md-12"></div><div class="col-md-6 mb-3 align-self-end"> <label for="nombres_familia">Nombres</label> \n' +
+            '<input type="text" class="form-control solotexto" id="nombres_familia" name="familia[nombres_familia][]"  required>\n' +
+            '</div>\n' +
+            '<div class="col-md-6 mb-3 align-self-end">\n' +
+            '<label for="apellidos_familia">Apellidos</label>\n' +
+            '<input type="text" class="form-control solotexto" id="apellidos_familia" name="familia[apellidos_familia][]"  required>\n' +
+            '</div>\n' +
+            '<div class="col-md-3 mb-3 align-self-end">\n' +
+            '<label for="fecha_nacimiento_familia">Fecha de nacimiento</label>\n' +
+            '<input type="date" placeholder="yyyy-mm-dd" pattern="(?:19|20)[0-9]{2}-(?:(?:0[1-9]|1[0-2])-(?:0[1-9]|1[0-9]|2[0-9])|(?:(?!02)(?:0[1-9]|1[0-2])-(?:30))|(?:(?:0[13578]|1[02])-31))" class="form-control" id="fecha_nacimiento_familia" name="familia[fecha_nacimiento_familia][]"\n' +
+            ' required>\n' +
+            '</div>\n' +
+            '<div class="col-md-3 mb-3 align-self-end">\n' +
+            '<label for="documento_familia">Documento</label>\n' +
+            '<input type="number" pattern = "[0-9]" class="form-control" id="documento_familia" name="familia[documento_familia][]"  required>\n' +
+            ' </div>\n' +
+            '<div class="col-md-3 mb-3 align-self-end">\n' +
+            '<label for="tipo_identificacion_familia">Tipo de identificación</label>\n' +
+            '<select class="form-control" id="tipo_identificacion_familia" name="familia[tipo_identificacion_familia][]">\n' +
+            '<option value="" selected>Seleccione</option>\n' +
+            '<option value="RC">RC</option>\n' +
+            '<option value="TI">TI</option>\n' +
+            '<option value="CC">CC</option>\n' +
+            '<option value="CE">CE</option>\n' +
+            '<option value="Pasaporte">Pasaporte</option>\n' +
+            '<option value="Otro">Otro</option>\n' +
+            '</select>\n' +
+            ' </div>\n' +
+            '<div class="col-md-3 mb-3 align-self-end">\n' +
+            '<label for="parentesco_familia">Parentesco</label>\n' +
+            '<input type="text" class="form-control solotexto" id="parentesco_familia" name="familia[parentesco_familia][]"  required>\n' +
+            '</div>';
+        $("#campos").append(campo);
+    }
+</script>
+
+<script>
+    function EliminarCamposF() {
+        $("#campos div").remove();
+    }
+
+    function pepsocultar() {
+        var valsal = $("#af_cuenta_extranjera").val();
+        if (valsal == "NO") {
+            $(".pepshide").hide();
+        } else {
+            $(".pepshide").show();
+        }
+    }
+
+    function pepsmoneda() {
+        var valsal = $("#af_moneda_extranjera").val();
+        if (valsal == "NO") {
+            $(".pepsmonedahide").hide();
+        } else {
+            $(".pepsmonedahide").show();
+        }
+    }
+</script>
